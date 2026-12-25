@@ -1,0 +1,63 @@
+{
+ "title": "Own weight, 10 years",
+ "format": "5.158",
+ "target": 2,
+ "body": "bracket",
+ "inputs": [
+  "bracket.stand_off",
+  "air_box.deep < 62 mm",
+  "5 N"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1hx25402166136261;axis=z;parts=5gjkq,1,1 acm94,1,0 ae5xe,1,1 ddtuj,1,1 f15ex,1,0 i603r,1,1 ny4rz,4,4 ojxsz,1,1 oxkwr,1,0 rvfg0,1,1 s8ijg,1,1 stak5,1,1 uojy0,5,0 wo4ek,1,1;5gjkq:contact=-36,36,-36,36 -23,68,-23,23 -38,40,3,40;ae5xe:contact=-36,36,-30,5 -23,68,-13.4,4.6 -38,40,17.4,27.4;ddtuj:contact=-36,36,18.1,25.7 -23,68,-10.5,10.5 -38,40,9.8,13.8;i603r:contact=-36,36,11,32 -23,68,-11,11 -38,40,17.4,35.1;ny4rz:contact=-36,36,-31.3,-31.3,25.7,25.7,-25.7,-25.7,31.3,31.3 -23,68,-13.8,-13.8,8.2,8.2,-8.2,-8.2,13.8,13.8 -38,40,-38,-38,-38,-38,-3,-3,-3,-3;ojxsz:contact=-36,36,-36,36 -23,68,-23,23 -38,40,0,9.3;rvfg0:contact=-36,36,-34.3,34.3 -23,68,-20.3,20.3 -38,40,9.3,17.4;s8ijg:contact=-36,36,-36,36 -23,68,-21,21 -38,40,-38,-10;stak5:contact=-36,36,-17.5,17.5 -23,68,-15,15 -38,40,9.8,14.8;wo4ek:contact=-36,36,-24,24 -23,68,-14.2,-2.2 -38,40,-38,-21;bracket.stand_off @ bracket.stand_off:mm1:68 @ bracket.stand_off=68;air_box.deep < 62 mm @ air_box.deep:mm1:59 @ air_box.deep < 62=true;5 N @  @ 5=5;s8ijg:layout=4370,0,0,0,-39.5,72,91,78;#=166fgug",
+  "touches": "0=0;1=0;2=0;3=0;4=0.65;4:s8ijg=0.65",
+  "strength": "formed=",
+  "answer": "source=d1hx25402166136261;axis=z;solid=623276153;strength=2262035580;up=[0,0,1];asked=1111874620;seconds=25",
+  "edges": "19833ix=x 0~0 -36~36 middle min0:-3.5 max0:3.5,y 0~0 -21~42 middle min0:-3.5 max0:3.5,z -10~-10 -10~-10 near min:-10 min:-10|cable hole [0,0,-1] from [-3.5,-3.5,-10] to [3.5,3.5,0] 0t7z-lpm3-314-@dnoa"
+ },
+ "partBox": [
+  [-36,-23,-38],
+  [36,68,40]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "315576000 s",
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Bolt upper left",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-19.4,50,24.6] to [-14.6,68,29.4] 0t7z-m3x4-313-68iv-@0jqb"
+   ]
+  },
+  {
+   "name": "Bolt upper right",
+   "faces": [
+    "wall_screws hole [0,1,0] from [14.6,50,24.6] to [19.4,68,29.4] 0t7z-s0yb-313-ok1o-@ep7g"
+   ]
+  },
+  {
+   "name": "Bolt lower left",
+   "faces": [
+    "low_screws hole [0,1,0] from [-20.4,50,-24.4] to [-15.6,68,-19.6] 0t7z-m3x4-313-n5ob-@pjrr"
+   ]
+  },
+  {
+   "name": "Bolt lower right",
+   "faces": [
+    "low_screws hole [0,1,0] from [15.6,50,-24.4] to [20.4,68,-19.6] 0t7z-s0yb-313-dh5a-@stds"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Case and air box",
+   "faces": [
+    "body flat [0,0,-1] from [-36,-21,-10] to [36,42,-10] 0t7z-bt4j-95-wkzh-@l356"
+   ],
+   "through": [0,0,"-10 mm"],
+   "force": [0,0,"-5 N"]
+  }
+ ]
+}

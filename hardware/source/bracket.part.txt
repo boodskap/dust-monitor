@@ -1,0 +1,46 @@
+partdown 3
+part "Wall bracket" {
+  use base = part("base.part")
+  use air_box = part("air_box.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "PETG"
+
+  // why: 8 mm was too weak across the layers in the storm test
+  param thick = 10 mm in 8..12 mm "Arm thickness"
+  // why: 10 mm was too weak for years between tight bolts in the heat
+  param plate = 18 mm in 14..24 mm "Wall plate thickness"
+  param wide = 72 mm in 56..74 mm "Width"
+  param stand_off = 68 mm in 60..80 mm "Sensor centre to wall"
+  param up = 40 mm in 38..46 mm "Wall plate above the arm"
+  param down = 38 mm in 30..60 mm "Wall plate below the arm's top"
+  let front = -base.width / 2
+  let face = stand_off - plate
+
+  // Seen from the side: an arm under the case, and a plate against the wall.
+  // why: printed lying on this side, so the layers run along the arm and it needs no supports
+  sketch side_view on yz(-wide / 2) {
+    outline = polygon([[front, -thick], [face, -thick], [face, -down], [stand_off, -down], [stand_off, up], [face, up], [face, 0], [front, 0]], corner: [2 mm, 8 mm, 2 mm, 0.5 mm, 0.5 mm, 2 mm, 14 mm, 0.5 mm])
+  }
+  body = extrude(side_view, wide)
+
+  // Standard mount: M2.5 x 10 screws come up into the base
+  case_mount = hole(body.bottom.near([0, 0, -thick]), at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, counterbore_d: 5.8 mm, counterbore_depth: thick - 5 mm)
+  // The four M3 screws of the air box end in nuts that sit under the case
+  shield_screws = hole(body.top.near([0, 0, 0]), at: air_box.screws, d: 3.4 mm)
+  // why: 7 mm deep, so that a locking nut takes the whole thread of the screw
+  sketch nut_plan on xy { nuts = repeat(ngon(6, across: 5.8 mm), at: air_box.screws) }
+  nut_seats = cut(nut_plan, depth: thick - 3 mm)
+  // The sensor cable goes straight down. Wide enough for its 8-pin plug
+  sketch cable_plan on xy { slot = rect(15 mm, 7 mm, center: [0, 0], corner: 2 mm) }
+  cable = cut(cable_plan, depth: thick)
+
+  // Four wall screws, reached before the case is on
+  wall_screws = hole(body.front.near([0, face, 30 mm]), at: [[-17 mm, 27 mm], [17 mm, 27 mm]], d: 4.8 mm)
+  low_screws = hole(body.front.near([0, face, -30 mm]), at: [[-18 mm, -22 mm], [18 mm, -22 mm]], d: 4.8 mm)
+  frame case_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame box_seat = place(origin: [0, 0, -thick], z: [0, 0, 1])
+  frame wall = place(origin: [0, stand_off, 0], z: [0, 1, 0])
+  frame print_bed = place(body.left, at: [10 mm, 0])
+}

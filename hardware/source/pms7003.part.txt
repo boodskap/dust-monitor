@@ -1,0 +1,24 @@
+partdown 3
+part "Dust sensor" {
+  bought
+  designation "Plantower PMS7003"
+  mass 30 g
+  color "#b9c0c4"
+  // Sizes and places of the openings are from the maker's data manual, version 2.5
+  param wide = 48 mm in 46..50 mm "Length"
+  param high = 37 mm in 35..40 mm "Height"
+  param thick = 12 mm in 11..13 mm "Thickness"
+  // Stands on the edge with the two air openings. Its front lies on y = 0, its socket faces back
+  sketch plan on xy { outline = rect(wide, thick, center: [0, thick / 2], corner: 0.6 mm) }
+  body = extrude(plan, high)
+  // Slot where the air goes in
+  sketch inlet_plan on xy(4 mm) { inlet = rect(9.8 mm, 2 mm, center: [-14.65 mm, 2.25 mm]) }
+  inlet = cut(inlet_plan, depth: 4 mm)
+  // Opening of the fan where it comes out
+  sketch outlet_plan on xy(8 mm) { outlet = rect(11 mm, 4.4 mm, center: [13 mm, 3.35 mm]) }
+  outlet = cut(outlet_plan, depth: 8 mm)
+  // Socket for the cable
+  sketch socket_plan on yz(-15.15 mm) { socket = rect(3 mm, 10 mm, center: [thick - 1.5 mm, 7.85 mm]) }
+  socket = cut(socket_plan, depth: 6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

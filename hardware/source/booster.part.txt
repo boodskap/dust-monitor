@@ -1,0 +1,14 @@
+partdown 3
+part "5 V step-up board" {
+  bought
+  designation "Small step-up board, 0.9 to 5 V in, 5 V out, with or without its USB socket"
+  mass 3 g
+  color "#2f7d5b"
+  // rough: room for the board with its parts. Measure yours
+  param x = 35 mm in 3..40 mm "Length"
+  param y = 18 mm in 3..28 mm "Width"
+  param z = 10 mm in 1..15 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 1 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}

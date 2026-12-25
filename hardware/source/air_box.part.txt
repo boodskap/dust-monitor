@@ -1,0 +1,60 @@
+partdown 3
+part "Air box" {
+  use pms = part("pms7003.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#f4f2ec"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+
+  param half_x = 32 mm in 31..33 mm "Half the inner width"
+  param half_y = 16 mm in 15..18 mm "Half the inner depth"
+  param wall = 5 mm in 4..5 mm "Wall thickness"
+  param roof = 5 mm in 4..6 mm "Roof thickness"
+  param fit = 0.8 mm in 0.4..1.2 mm "Room around the sensor"
+  param skirt = 6 mm in 5..8 mm "Skirt below the air guide"
+  // Four long M3 screws into the bracket, 57 x 22 mm apart.
+  // why: steel takes the pull along the whole box. Short screws in the roof tore the layers apart in the test
+  let screws = [[-28.5 mm, -11 mm], [28.5 mm, -11 mm], [28.5 mm, 11 mm], [-28.5 mm, 11 mm]]
+  let grip = 43 mm
+  let front = -14.6 mm
+  let sensor_top = 10 mm
+  // The sensor ends 1 mm above the air guide: soft foam fills that gap
+  let deck = sensor_top + 1 mm + pms.high + 1 mm
+  let guide_t = 4 mm
+  let deep = deck + guide_t + skirt
+  let pocket_x = pms.wide + fit
+  let pocket_y = pms.thick + fit
+
+  sketch plan on xy { outline = rect(2 * (half_x + wall), 2 * (half_y + wall), corner: 7 mm) }
+  block = extrude(plan, deep, down: true)
+  top_edge = chamfer(edges(block.top, block.sides), 1.2 mm)
+
+  // Open from below: the skirt, and the seat of the air guide
+  sketch mouth_plan on xy(-deck) { mouth = rect(2 * half_x, 2 * half_y, corner: 4.6 mm) }
+  mouth = cut(mouth_plan, depth: guide_t + skirt)
+  // The sensor slides up into this pocket
+  sketch pocket_plan on xy(-sensor_top) { pocket = rect(pocket_x, pocket_y, center: [0, front + pocket_y / 2]) }
+  pocket = cut(pocket_plan, depth: deck - sensor_top)
+  // Room behind it for the plug and its small board. It is narrower, which holds the sensor's ends
+  sketch bay_plan on xy(-roof) { bay = rect(pocket_x - 7 mm, half_y + 1.8 mm, center: [0, half_y / 2 - 3.1 mm], corner: 4 mm) }
+  bay = cut(bay_plan, depth: deck - roof)
+  sketch plug_plan on xy(-deck + 20 mm) { room = rect(pocket_x, 11 mm, center: [0, 1.5 mm]) }
+  plug_room = cut(plug_plan, depth: 20 mm)
+
+  // The heads sit in these wells, under the air guide
+  sketch wells_plan on xy(-grip) { wells = repeat(circle(d: 6.4 mm), at: screws) }
+  wells = cut(wells_plan, depth: deck - grip)
+  screw_holes = hole(block.top, at: screws, d: 3.4 mm)
+  // Wide enough for the 8-pin plug of the sensor's cable
+  sketch cable_plan on xy { slot = rect(15 mm, 7 mm, center: [0, 0], corner: 2 mm) }
+  cable = cut(cable_plan, depth: roof)
+  // Two M2.5 screws hold the air guide, so that the sensor comes out for cleaning
+  sketch pilots_plan on xy(-deck + 8 mm) { pilots = repeat(circle(d: 2.1 mm), at: [[-28 mm, 0], [28 mm, 0]]) }
+  pilots = cut(pilots_plan, depth: 8 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame sensor_seat = place(origin: [0, front + fit / 2, -deck + 1 mm], z: [0, 0, 1])
+  frame guide_seat = place(origin: [0, 0, -deck], z: [0, 0, 1])
+  frame heads = place(wells.start.near([28.5 mm, 11 mm, -grip]), at: screws)
+  frame print_bed = place(block.top, at: [14 mm, 0])
+}

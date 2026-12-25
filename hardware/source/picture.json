@@ -1,0 +1,187 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "bracket": "blue",
+  "tray": "teal",
+  "air_guide": "teal",
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "booster": "board",
+  "pms": "metal",
+  "heat_switch": "cream",
+  "screws": "steel"
+ },
+ "cutaway": {
+  "cut": [
+   "bracket",
+   "base",
+   "tray",
+   "hood",
+   "shade",
+   "wire_sleeve",
+   "spacers",
+   "panel",
+   "air_box",
+   "air_guide",
+   "wall"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -14.6,
+   "remove": "-"
+  },
+  "view": [
+   -1,
+   -0.3,
+   0.14
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     150,
+     30,
+     190
+    ],
+    "at": [
+     20,
+     83,
+     -10
+    ],
+    "look": "brick"
+   }
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery"
+   ],
+   "hood": [
+    "Printed case",
+    "sheds rain"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the readings"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray"
+   ],
+   "bracket": [
+    "Bracket",
+    "four screws into the wall"
+   ],
+   "wall": [
+    "Wall",
+    "brick or concrete"
+   ],
+   "air_box": [
+    "Air box",
+    "shades the sensor"
+   ],
+   "pms": [
+    "Dust sensor",
+    "a fan and a laser count dust"
+   ],
+   "air_guide": [
+    "Air guide",
+    "meshed holes, air from below"
+   ]
+  },
+  "hide": [
+   "screws"
+  ]
+ },
+ "exploded": {
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   [
+    "radio",
+    "booster"
+   ],
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "bracket",
+   "air_box",
+   "pms",
+   "screws",
+   "air_guide"
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers",
+    "printed, air gap for cooling"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "booster": [
+    "5 V step-up board",
+    "feeds the dust sensor",
+    "l"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "bracket": [
+    "Wall bracket",
+    "printed"
+   ],
+   "air_box": [
+    "Air box",
+    "printed"
+   ],
+   "pms": [
+    "Dust sensor",
+    "Plantower PMS7003"
+   ],
+   "air_guide": [
+    "Air guide",
+    "printed, with steel mesh"
+   ],
+   "screws": [
+    "Four screws",
+    "M3 × 50 mm, locking nuts"
+   ]
+  }
+ }
+}

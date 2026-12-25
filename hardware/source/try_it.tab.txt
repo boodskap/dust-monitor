@@ -1,0 +1,296 @@
+{
+ "title": "Try it",
+ "about": "The sensor breathes in and out through the bottom of the air box",
+ "show": "world",
+ "format": "4.158",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "patio",
+ "let": {
+  "h": "1600 mm",
+  "back": "bracket.stand_off"
+ },
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "h"
+  ]
+ },
+ "props": {
+  "wall": {
+   "at": [
+    0,
+    "back + 60 mm",
+    "1200 mm"
+   ],
+   "fixed": true,
+   "material": "Concrete",
+   "shapes": [
+    {
+     "box": [
+      "1600 mm",
+      "120 mm",
+      "2400 mm"
+     ],
+     "color": "#d8d0c0",
+     "finish": "stone"
+    }
+   ]
+  },
+  "bolts": {
+   "at": [
+    0,
+    0,
+    "h"
+   ],
+   "fixed": true,
+   "material": "Stainless steel",
+   "shapes": [
+    {
+     "cylinder": [
+      "9 mm",
+      "3 mm"
+     ],
+     "at": [
+      "-17 mm",
+      "bracket.stand_off - bracket.plate - 1.6 mm",
+      "27 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b9bec4",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "9 mm",
+      "3 mm"
+     ],
+     "at": [
+      "17 mm",
+      "bracket.stand_off - bracket.plate - 1.6 mm",
+      "27 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b9bec4",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "9 mm",
+      "3 mm"
+     ],
+     "at": [
+      "-18 mm",
+      "bracket.stand_off - bracket.plate - 1.6 mm",
+      "-22 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b9bec4",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "9 mm",
+      "3 mm"
+     ],
+     "at": [
+      "18 mm",
+      "bracket.stand_off - bracket.plate - 1.6 mm",
+      "-22 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#b9bec4",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-38 deg",
+   "-8 deg"
+  ],
+  "at": [
+   0,
+   "10 mm",
+   "h - 22 mm"
+  ],
+  "span": "280 mm"
+ },
+ "scenes": [
+  {
+   "title": "Take a measurement",
+   "duration": "12 s",
+   "expect": [],
+   "inputs": [
+    "air_box.deep < 62 mm",
+    "pms7003.high > 30 mm"
+   ],
+   "props": {
+    "dusty": {
+     "at": [
+      0,
+      0,
+      "h"
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "-70 mm",
+         "-60 mm",
+         "-96 mm"
+        ],
+        [
+         "-45 mm",
+         "-40 mm",
+         "-90 mm"
+        ],
+        [
+         "-22 mm",
+         "-20 mm",
+         "-82 mm"
+        ],
+        [
+         "-14.65 mm",
+         "-12 mm",
+         "-70 mm"
+        ],
+        [
+         "-14.65 mm",
+         "-12 mm",
+         "-50 mm"
+        ],
+        [
+         "-10 mm",
+         "-9 mm",
+         "-40 mm"
+        ],
+        [
+         "4 mm",
+         "-9 mm",
+         "-36 mm"
+        ]
+       ],
+       "d": "5 mm",
+       "flow": "160 mm/s",
+       "color": "#b08a5a",
+       "opacity": 0.75,
+       "ghost": true
+      }
+     ]
+    },
+    "used": {
+     "at": [
+      0,
+      0,
+      "h"
+     ],
+     "opacity": 0,
+     "fixed": true,
+     "shapes": [
+      {
+       "tube": [
+        [
+         "4 mm",
+         "-9 mm",
+         "-36 mm"
+        ],
+        [
+         "12 mm",
+         "-10 mm",
+         "-42 mm"
+        ],
+        [
+         "13 mm",
+         "-10.8 mm",
+         "-56 mm"
+        ],
+        [
+         "13 mm",
+         "-11 mm",
+         "-70 mm"
+        ],
+        [
+         "26 mm",
+         "-18 mm",
+         "-84 mm"
+        ],
+        [
+         "50 mm",
+         "-34 mm",
+         "-92 mm"
+        ],
+        [
+         "75 mm",
+         "-50 mm",
+         "-98 mm"
+        ]
+       ],
+       "d": "5 mm",
+       "flow": "160 mm/s",
+       "color": "#7fc4e8",
+       "opacity": 0.75,
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "1 s",
+     "change": "air_box",
+     "opacity": 0.25,
+     "button": "Look inside"
+    },
+    {
+     "t": "2 s",
+     "for": "1 s",
+     "change": "dusty",
+     "opacity": 1,
+     "button": "Start the fan"
+    },
+    {
+     "t": "2.8 s",
+     "for": "1 s",
+     "change": "used",
+     "opacity": 1
+    },
+    {
+     "t": "10 s",
+     "for": "1 s",
+     "change": "dusty",
+     "opacity": 0,
+     "button": "Fan off"
+    },
+    {
+     "t": "10 s",
+     "for": "1 s",
+     "change": "used",
+     "opacity": 0
+    }
+   ]
+  }
+ ]
+}
