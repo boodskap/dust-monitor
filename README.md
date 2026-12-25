@@ -87,7 +87,7 @@ The electronics cost about **₹3,860**, plus about ₹700 for printing and asse
 | ASA filament, white, about 320 g | | 350 |
 | Stainless screws: M3 × 50 mm pan head with locking (nyloc) nuts (4), M2.5 × 14 mm pan head (3), M2.5 × 10 mm pan head (10), M2.5 × 12 mm countersunk with nuts (4) | | 130 |
 | Wall: four stainless 4 × 60 mm **pan head** screws with heads up to 8 mm wide, and 40 mm wall plugs | | 40 |
-| Stainless steel mesh with openings of about 1 to 1.5 mm, soft closed-cell foam strip 1 to 2 mm thick, neutral-cure silicone, foam tape, cable ties, heat-shrink | | 180 |
+| Stainless steel mesh with openings of about 1 to 1.5 mm, soft closed-cell foam strip 1 to 2 mm thick, neutral-cure silicone, non-conducting foam tape 2.5 mm thick, soft foam for the pads, insulating (Kapton) tape, cable ties, heat-shrink | | 180 |
 
 **Buy the PMS7003, not the PMS7003M**: on that one the air openings are in another place. The PMS5003 does not fit this box.
 
@@ -179,7 +179,14 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`f
 
 **Three steel tray screws sit under the board**, with less than half a millimetre to spare. Cut all pins under the board to 2 mm or less, and stick insulating tape (Kapton) over the three screw heads before the board goes in. A pin that touches a screw could cause a short.
 
-The board lies on the tray on 2.5 mm foam tape that does not conduct, held by cable ties. No screw goes through it, because the battery is underneath.
+The board lies on the tray on 2.5 mm thick foam tape that does not conduct. No screw goes through it, because the battery is underneath. **Do not use cable ties for it:** the tray's slots lie under the board or are blocked from below.
+
+Two pads of soft, non-conducting foam hold it down when the hood is closed:
+
+- **On top of the LoRa board**, about 10 × 15 mm and 5 mm thick, clear of the sunshade's nuts. The gap to the hood's roof is about 3.9 mm by the 3D model, so measure yours and make the pad 1 to 1.5 mm thicker.
+- **On top of the step-up board**, which lies on the same foam tape. Measure that gap too, and make the pad 1 to 1.5 mm thicker.
+
+The pads should touch lightly. If the hood does not close by itself, they are too thick.
 
 ## Loading the firmware
 
@@ -204,7 +211,7 @@ For hand wiring, [cut pin D0](#cut-pin-d0-before-you-join-the-boards) before you
 Do all the soldering before the battery comes near. A hot iron or a slipped wire can set a LiPo cell on fire.
 
 1. Lead the **bare ends** of the sensor's cable up through the hole in the case base, and leave about 12 cm with the small plug hanging below. Solder the other ends (or a JST XH plug, for the circuit board).
-2. Solder the battery lead to the BAT pads, finish the wiring, insulate every joint with heat-shrink, and strap the radio boards and the step-up board to the tray, side by side. Put a cable tie on the sensor's cable inside the case, so that a pull does not reach the solder.
+2. Solder the battery lead to the BAT pads, finish the wiring, insulate every joint with heat-shrink, and fix the boards to the tray, side by side. Hand-wired radio boards take a cable tie through the two slots under them. The step-up board lies on foam tape that does not conduct, with a soft foam pad on top, 1 to 1.5 mm thicker than the gap to the hood's roof. Do not use the slots beside the step-up board: they are blocked from below, and a tie there would press on the battery. The [circuit board](#circuit-board) needs no ties. Put a cable tie on the sensor's cable inside the case, so that a pull does not reach the solder.
 3. If the cell's plug does not match yours, change it **one wire at a time**: cut one, join it, insulate it with heat-shrink, and only then cut the other. Both cut at once can touch and short the cell.
 4. Tape the battery to the case base with the heat switch touching it, unplugged. Screw the tray over them with the three M2.5 × **14 mm** screws.
 5. Stick the LoRa antenna flat inside the hood's long wall. Screw the sunshade to the hood through the four spacers with the M2.5 × 12 mm screws and nuts. Bond in the panel, and seal its edge, the wire sleeve and the screws with silicone.
