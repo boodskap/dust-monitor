@@ -183,10 +183,10 @@ The board lies on the tray on 2.5 mm thick foam tape that does not conduct. No s
 
 Two pads of soft, non-conducting foam hold it down when the hood is closed:
 
-- **On top of the LoRa board**, about 10 × 15 mm and 5 mm thick, clear of the sunshade's nuts. The gap to the hood's roof is about 3.9 mm by the 3D model, so measure yours and make the pad 1 to 1.5 mm thicker.
-- **On top of the step-up board**, which lies on the same foam tape. Measure that gap too, and make the pad 1 to 1.5 mm thicker.
+- **On the flat top of the LoRa board**, about 10 × 12 mm and 7 mm thick, between its two rows of pin tips and at the end away from its button. The gap to the hood's roof there is 5.7 mm in the 3D model.
+- **On top of the step-up board**, about 11 mm thick. The gap there is about 9.5 mm in the 3D model, for a board 10 mm high on 2.5 mm foam tape. Many boards are flatter and need a thicker pad.
 
-The pads should touch lightly. If the hood does not close by itself, they are too thick.
+Measure your own gaps, and take foam 1 to 1.5 mm thicker than each. The pads should touch lightly. If the hood does not close by itself, they are too thick.
 
 ## Loading the firmware
 
