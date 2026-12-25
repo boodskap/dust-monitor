@@ -158,7 +158,7 @@ The board replaces the wiring above. The radio boards and the 5 V step-up board 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
-Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files, the parts list, the placement file, the schematic and an assembly drawing. Order it with 2 layers, 1.6 mm thick, with a lead-free finish. The shop part numbers are left empty on purpose, because we could not check them. If you change the board, do it in KiCad: we added two ground connections after the automatic routing, which `board.py` alone does not make.
+Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files, the parts list, the placement file, the schematic and an assembly drawing. Order it with 2 layers, 1.6 mm thick, with a lead-free finish. The shop part numbers are left empty on purpose, because we could not check them. If you change the board, start from the KiCad files. `board.py` places the parts, but its automatic routing comes out differently each time.
 
 **What is different from the hand wiring:** a MOSFET is meant to keep a reversed battery away from the XIAO, a 47 µF capacitor steadies the battery when the fan starts, and D0 is not joined to the radio board. So with this board there is no pin to cut. Never plug the radio board straight onto the XIAO here.
 
@@ -176,6 +176,8 @@ Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`f
 4. Wire the step-up board to J4. It lies beside the board, in the corner of the L.
 5. Before the battery comes near, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 6. Power it first from USB only, and load the program. Then take the USB off, check the battery's polarity and plug it in.
+
+**Three steel tray screws sit under the board**, with less than half a millimetre to spare. Cut all pins under the board to 2 mm or less, and stick insulating tape (Kapton) over the three screw heads before the board goes in. A pin that touches a screw could cause a short.
 
 The board lies on the tray on 2.5 mm foam tape that does not conduct, held by cable ties. No screw goes through it, because the battery is underneath.
 
