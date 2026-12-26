@@ -4,6 +4,10 @@ A small solar dust and smoke monitor that you can print and build yourself. It h
 
 ![The dust monitor: a small case with a solar panel on a wall bracket, and a box for the dust sensor hanging below it](docs/images/hero.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired, run on a real board or tried outdoors yet. Have someone qualified check the design and the wiring before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
@@ -149,9 +153,7 @@ The Wio-SX1262 radio board has a 10 kΩ resistor from D0 to 3V3, and a small but
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#dust-monitor).
 
 The board replaces the wiring above. The radio boards and the 5 V step-up board are the same bought ones, and the program does not change.
 
