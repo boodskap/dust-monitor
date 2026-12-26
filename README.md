@@ -160,6 +160,8 @@ The board replaces the wiring above. The radio boards and the 5 V step-up board 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/dust_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files, the parts list, the placement file, the schematic and an assembly drawing. Order it with 2 layers, 1.6 mm thick, with a lead-free finish. The shop part numbers are left empty on purpose, because we could not check them. If you change the board, start from the KiCad files. `board.py` places the parts, but its automatic routing comes out differently each time.
 
 **What is different from the hand wiring:** a MOSFET is meant to keep a reversed battery away from the XIAO, a 47 µF capacitor steadies the battery when the fan starts, and D0 is not joined to the radio board. So with this board there is no pin to cut. Never plug the radio board straight onto the XIAO here.
