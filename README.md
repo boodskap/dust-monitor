@@ -8,8 +8,8 @@ A small solar dust and smoke monitor that you can print and build yourself. It h
 
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
-> [!IMPORTANT]
-> This is a proof of concept. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired, run on a real board or tried outdoors yet. Have someone qualified check the design and the wiring before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
 > [!WARNING]
 > **The readings are a guide, not a measurement you can rely on.** Sensors of this kind read too high in humid air, often by a lot in fog and rain. This is not a health or safety device, and not a smoke alarm.
